@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Track Jobber Visits &amp; Crew Completion Rates in Google Sheets | JobberSync Connector</title>
+  <meta name="description" content="Sync Jobber Visits and assigned crew members directly into Google Sheets. Track technician utilization, completed visits, and weekly schedule capacity automatically.">
+  <link rel="canonical" href="https://jobbersyncapp.com/jobber-visits-crew-schedule-sheets.html">
+  <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;max-width:860px;margin:0 auto;padding:32px 20px;line-height:1.65}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:16px;margin-bottom:40px;flex-wrap:wrap;gap:12px}
+a{color:#1b365d;text-decoration:none}
+a:hover{text-decoration:underline}
+nav a{margin-left:18px;color:#475569;font-size:.95rem}
+h1{color:#1b365d;font-size:2.15rem;line-height:1.2;margin-bottom:12px}
+h2{color:#1b365d;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.card.featured{background:#ffffff;border:2px solid #0f9d58;box-shadow:0 10px 24px -14px rgba(15,157,88,.3)}
+.price{font-size:1.6rem;font-weight:700;color:#0f9d58;margin:8px 0}
+.btn{display:inline-block;text-align:center;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;margin-top:16px;transition:background .15s ease,border-color .15s ease}
+.btn:hover{text-decoration:none}
+.btn-block{display:block}
+.btn-primary{background:#0f9d58;color:#ffffff}
+.btn-primary:hover{background:#0c854a}
+.btn-outline{background:#ffffff;color:#1b365d;border:1px solid #cbd5e1}
+.btn-outline:hover{background:#f1f5f9;border-color:#94a3b8}
+.btn-note{margin-top:10px;font-size:.82rem;color:#64748b;line-height:1.45;text-align:center}
+.badge{display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 10px 28px -12px rgba(15,23,42,.22);background:#0f172a;cursor:pointer}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-thumb{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.22);transition:background .15s ease}
+.video-wrap:hover .play-overlay{background:rgba(15,23,42,.12)}
+.play-btn{width:72px;height:72px;border-radius:50%;background:#0f9d58;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s ease}
+.video-wrap:hover .play-btn{transform:scale(1.06)}
+.play-tri{width:0;height:0;margin-left:6px;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:24px solid #fff}
+.demo-caption{margin-top:10px;font-size:.92rem;color:#475569}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.88rem}
+code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre code{background:none;padding:0;color:inherit}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid #e2e8f0;color:#64748b;font-size:.9rem}</style>
+</head>
+<body>
+  <header>
+    <a href="/"><strong>JobberSync Connector</strong></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#demo">Demo</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="jobber-overdue-invoices-sheets.html">Invoices Guide</a>
+    </nav>
+  </header>
+  <main>
+    <span class="badge">Exclusive Feature &bull; Visits &amp; Crew Reporting</span>
+    <h1>How to Track Jobber Visits &amp; Crew Completion Rates in Google Sheets</h1>
+    <p>Most Jobber connectors stop at Clients, Jobs, Quotes, and Invoices—leaving field service managers blind to day-to-day crew execution. <strong>JobberSync Connector</strong> natively syncs <strong>Jobber Visits &amp; Assigned Users</strong> into Google Sheets.</p>
+
+    <h2>1. Fixed-Column Crew Schedule Schema</h2>
+    <p>Clicking Sync on <strong>Visits &amp; Crew Schedule</strong> writes every scheduled and completed visit cleanly into <code>Jobber_Visits</code>:</p>
+    <pre><code>Visit ID | Title | Job Number | Client Name | Visit Status | Start At | End At | Completed At | Assigned Users</code></pre>
+
+    <h2>2. Instant Crew KPI Formulas</h2>
+    <p>Use simple Google Sheets formulas to monitor team output across trucks or technicians:</p>
+    <pre><code>Total Visits Logged:      =COUNTA(Jobber_Visits!A2:A)
+Completed Visits:         =COUNTIF(Jobber_Visits!E2:E, "COMPLETED")
+Overall Completion Rate:  =IFERROR(COUNTIF(Jobber_Visits!E2:E,"COMPLETED")/COUNTA(Jobber_Visits!A2:A), 0)
+Visits Assigned to Alex:  =COUNTIF(Jobber_Visits!I2:I, "*Alex*")</code></pre>
+
+    <h2>3. Zero-Backend Security &amp; Automated Refresh</h2>
+    <p>JobberSync runs 100% inside Google Apps Script with read-only Jobber OAuth 2.0—no external servers, no Zapier task limits, and no manual exports.</p>
+    <p>
+      <a class="btn btn-primary" href="https://www.creem.io/product/prod_NhsT7i6uNY6jY4nws8Hye" target="_blank" rel="noopener">Unlock Visits &amp; Auto-Sync ($29/mo)</a>
+      <a class="btn btn-outline" href="/#demo" style="margin-left:10px">Watch 30-Second Demo</a>
+    </p>
+  </main>
+  <footer>
+    <p>&copy; 2026 JobberSync Connector. <a href="/">Back to Home</a> &bull; Support: <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a></p>
+  </footer>
+</body>
+</html>
