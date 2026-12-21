@@ -1,1 +1,86 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Policy — JobberSync Connector</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;max-width:780px;margin:0 auto;padding:32px 20px;line-height:1.65}a{color:#1b365d}h1,h2{color:#1b365d}.box{background:#eff6ff;border-left:4px solid #1b365d;padding:14px 18px;margin:20px 0}</style></head><body><p><a href="index.html">&larr; Back to Home</a></p><h1>Privacy Policy</h1><p>Last updated: December 20, 2026</p><div class="box"><strong>Google API Services User Data Policy — Limited Use Disclosure:</strong> JobberSync Connector's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</div><h2>1. Zero External Database</h2><p>JobberSync Connector runs natively inside Google Apps Script. We do not operate an external database that stores, copies, or logs your Jobber records or spreadsheet contents.</p><h2>2. Data Accessed</h2><ul><li><strong>Current Spreadsheet Only (spreadsheets.currentonly):</strong> Writes Jobber report tabs only into the active spreadsheet where you run the add-on.</li><li><strong>Jobber Read-Only API:</strong> Fetches Clients, Jobs, Invoices, Quotes, and Visits via Jobber's official GraphQL API.</li><li><strong>OAuth Tokens:</strong> Stored strictly in Google Apps Script's private per-user storage (PropertiesService.getUserProperties()).</li><li><strong>License Verification:</strong> Pro license keys are validated via Creem's License API.</li></ul><h2>3. No Sale or AI Training</h2><p>We never sell or transfer your data to third parties or use it to train generalized AI/ML models.</p><h2>4. Contact</h2><p>Email <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a> for privacy or data deletion inquiries.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy &mdash; JobberSync Connector</title>
+  <meta name="description" content="JobberSync Connector Privacy Policy and Google API Services User Data Policy Limited Use Disclosure. Zero external database, strictly read-only Jobber OAuth 2.0.">
+  <link rel="canonical" href="https://jobbersyncapp.com/privacy.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">
+        <img src="favicon.png" alt="JobberSync Connector logo" width="32" height="32">
+        <span>JobberSync Connector</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="/">&larr; Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="article-hero">
+    <div class="container-narrow">
+      <span class="section-kicker">Legal &amp; Data Protection</span>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: December 21, 2026</p>
+    </div>
+  </section>
+
+  <main class="article-body">
+    <div class="container-narrow">
+      <div class="callout-box">
+        <strong>Google API Services User Data Policy &mdash; Limited Use Disclosure:</strong> JobberSync Connector&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.
+      </div>
+
+      <h2>1. Zero External Database</h2>
+      <p>JobberSync Connector runs natively inside Google Apps Script. We do not operate an external database that stores, copies, or logs your Jobber records or spreadsheet contents.</p>
+
+      <h2>2. Data Accessed</h2>
+      <ul>
+        <li><strong>Current Spreadsheet Only (<code>spreadsheets.currentonly</code>):</strong> Writes Jobber report tabs only into the active spreadsheet where you run the add-on. We cannot access any other files in your Google Drive.</li>
+        <li><strong>Jobber Read-Only API:</strong> Fetches Clients, Jobs, Invoices, Quotes, and Visits via Jobber&rsquo;s official GraphQL API using strictly read-only OAuth 2.0 scopes.</li>
+        <li><strong>OAuth Tokens:</strong> Stored strictly in Google Apps Script&rsquo;s private per-user storage (<code>PropertiesService.getUserProperties()</code>), isolated to your Google account.</li>
+        <li><strong>License Verification:</strong> Pro license keys are validated via Creem&rsquo;s License API (<code>api.creem.io</code>). No spreadsheet contents or Jobber customer records are ever sent to Creem.</li>
+      </ul>
+
+      <h2>3. No Sale or AI Training</h2>
+      <p>We never sell, rent, or transfer your Google user data or Jobber business records to third parties, advertisers, or generalized AI/ML model training pipelines.</p>
+
+      <h2>4. Revoking Access &amp; Deletion</h2>
+      <p>You may disconnect Jobber at any time inside the JobberSync sidebar to delete your stored OAuth tokens immediately, or revoke Google permissions at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>.</p>
+
+      <h2>5. Contact</h2>
+      <p>Email <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a> for privacy or data deletion inquiries.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <a href="/" class="brand">
+          <img src="favicon.png" alt="JobberSync Connector" width="26" height="26">
+          <span>JobberSync Connector</span>
+        </a>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">&copy; 2026 JobberSync Connector. Independent third-party integration; not affiliated with Jobber or Google LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>

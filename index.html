@@ -3,155 +3,933 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>JobberSync Connector — Sync Jobber Clients, Jobs, Invoices, Quotes &amp; Visits to Google Sheets</title>
-  <meta name="description" content="Zero-backend Google Sheets add-on to sync Jobber Clients, Jobs, Invoices, Quotes, and Crew Visits automatically. Read-only OAuth 2.0, formula-safe tabs, and instant Executive Dashboard.">
+  <title>JobberSync Connector — Jobber to Google Sheets Auto-Sync for Home Service Pros</title>
+  <meta name="description" content="Built for Jobber crews across the US &amp; Canada. Sync Clients, Jobs, Invoices, Quotes &amp; Crew Visits into Google Sheets automatically for $29/mo flat. Read-only OAuth 2.0, zero external servers, 14-day refund.">
   <link rel="canonical" href="https://jobbersyncapp.com/">
-  <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;max-width:860px;margin:0 auto;padding:32px 20px;line-height:1.65}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:16px;margin-bottom:40px;flex-wrap:wrap;gap:12px}
-a{color:#1b365d;text-decoration:none}
-a:hover{text-decoration:underline}
-nav a{margin-left:18px;color:#475569;font-size:.95rem}
-h1{color:#1b365d;font-size:2.15rem;line-height:1.2;margin-bottom:12px}
-h2{color:#1b365d;margin-top:40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
-.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
-.card.featured{background:#ffffff;border:2px solid #0f9d58;box-shadow:0 10px 24px -14px rgba(15,157,88,.3)}
-.price{font-size:1.6rem;font-weight:700;color:#0f9d58;margin:8px 0}
-.btn{display:inline-block;text-align:center;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;margin-top:16px;transition:background .15s ease,border-color .15s ease}
-.btn:hover{text-decoration:none}
-.btn-block{display:block}
-.btn-primary{background:#0f9d58;color:#ffffff}
-.btn-primary:hover{background:#0c854a}
-.btn-outline{background:#ffffff;color:#1b365d;border:1px solid #cbd5e1}
-.btn-outline:hover{background:#f1f5f9;border-color:#94a3b8}
-.btn-note{margin-top:10px;font-size:.82rem;color:#64748b;line-height:1.45;text-align:center}
-.badge{display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-.video-wrap{position:relative;width:100%;aspect-ratio:16/9;margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 10px 28px -12px rgba(15,23,42,.22);background:#0f172a;cursor:pointer}
-.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-thumb{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
-.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.22);transition:background .15s ease}
-.video-wrap:hover .play-overlay{background:rgba(15,23,42,.12)}
-.play-btn{width:72px;height:72px;border-radius:50%;background:#0f9d58;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s ease}
-.video-wrap:hover .play-btn{transform:scale(1.06)}
-.play-tri{width:0;height:0;margin-left:6px;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:24px solid #fff}
-.demo-caption{margin-top:10px;font-size:.92rem;color:#475569}
-pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.88rem}
-code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:.9em}
-pre code{background:none;padding:0;color:inherit}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid #e2e8f0;color:#64748b;font-size:.9rem}</style>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jobbersyncapp.com/">
+  <meta property="og:title" content="Quit Burning Friday Nights Exporting Jobber CSVs — JobberSync Connector">
+  <meta property="og:description" content="Auto-sync Jobber Clients, Jobs, Invoices, Quotes &amp; Crew Visits into formula-safe Google Sheets. $29/mo flat — less than $1/day. Read-only &amp; zero external database.">
+  <meta property="og:image" content="https://jobbersyncapp.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <a href="/"><strong>JobberSync Connector</strong></a>
-    <nav>
-      <a href="#demo">Demo</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#guides">Guides</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-    </nav>
+  <!-- Top Trust Strip -->
+  <div class="topbar">
+    Built for <strong>US &amp; Canadian Jobber Crews</strong>
+    <span class="topbar-dot">&bull;</span>
+    Strictly Read-Only OAuth 2.0
+    <span class="topbar-dot">&bull;</span>
+    <strong>$29/mo Flat</strong> (Less than $1/day)
+    <span class="topbar-dot">&bull;</span>
+    14-Day No-BS Refund
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="/" class="brand">
+        <img src="favicon.png" alt="JobberSync Connector logo" width="32" height="32">
+        <span>JobberSync Connector</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pain">Why It Exists</a>
+        <a href="#demo">30-Sec Demo</a>
+        <a href="#features">What Syncs</a>
+        <a href="#roi">ROI Math</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="https://www.creem.io/product/prod_NhsT7i6uNY6jY4nws8Hye" target="_blank" rel="noopener">Get Pro &mdash; $29/mo</a>
+      </div>
+    </div>
   </header>
+
   <main>
-    <span class="badge">Zero-Backend &bull; Read-Only OAuth 2.0 &bull; Includes Visits &amp; Crew Schedule</span>
-    <h1>Sync Jobber Data to Google Sheets Automatically</h1>
-    <p>Stop exporting CSVs every Friday. Connect Jobber via official read-only OAuth 2.0 and pull <strong>Clients, Jobs, Invoices, Quotes, and Visits</strong> into formula-safe Google Sheets tabs—with zero external database and zero third-party account signup.</p>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Google Sheets Add-On for Jobber Operators
+          </div>
+          <h1>Quit Burning Friday Nights Exporting <span class="accent">Jobber CSVs</span>.</h1>
+          <p class="hero-lead">
+            Pull your <strong>Clients, Jobs, Invoices, Quotes, and Crew Visits</strong> straight from Jobber into Google Sheets automatically &mdash; without breaking a single formula. Spot overdue money, track quote close rates, and see crew completion before the trucks roll out Monday morning.
+          </p>
 
-    <h2 id="demo">30-Second Live Demo</h2>
-    <div class="video-wrap" id="demoPlayer" onclick="loadDemoVideo()">
-      <img class="video-thumb" src="https://i.ytimg.com/vi/eWBs6qTI1PY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/eWBs6qTI1PY/hqdefault.jpg'" alt="JobberSync Connector 30-Second Live Demo">
-      <div class="play-overlay">
-        <div class="play-btn"><div class="play-tri"></div></div>
-      </div>
-    </div>
-    <p class="demo-caption">Watch the full read-only OAuth 2.0 connection and one-click sync into Google Sheets. <a href="https://www.youtube.com/watch?v=eWBs6qTI1PY" target="_blank" rel="noopener">Open on YouTube &rarr;</a></p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary btn-lg" href="https://www.creem.io/product/prod_NhsT7i6uNY6jY4nws8Hye" target="_blank" rel="noopener">Unlock Pro &mdash; $29/mo &rarr;</a>
+            <a class="btn btn-outline btn-lg" href="#demo">&#9654; Watch 30-Sec Demo</a>
+          </div>
 
-    <h2 id="features">Why Home Service Teams Choose JobberSync</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <h3>All 5 Core Reports (Including Visits)</h3>
-          <p>Sync Clients, Jobs, Invoices, Quotes, and <strong>Visits &amp; Crew Schedule</strong> into fixed-column tabs ready for cash-flow, overdue AR, and technician completion tracking.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <h3>Formula-Safe &amp; Automated Refresh</h3>
-          <p>Keep your custom formulas, pivot tables, and Looker Studio charts intact while JobberSync refreshes your data automatically on schedule.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <h3>100% Zero-Backend Privacy</h3>
-          <p>Runs natively inside Google Apps Script with only 4 minimal scopes. No external server downtime, no third-party account needed, and tokens never leave your Google account.</p>
-        </div>
-      </div>
-    </div>
+          <div class="hero-micro">
+            <span><strong class="check-ico">&#10003;</strong> Less than $1/day ($29/mo flat)</span>
+            <span><strong class="check-ico">&#10003;</strong> Instant License Key</span>
+            <span><strong class="check-ico">&#10003;</strong> 14-Day Money-Back Guarantee</span>
+          </div>
 
-    <h2 id="pricing">Pricing</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <h3>Free</h3>
-          <p class="price">$0 / forever</p>
-          <ul>
-            <li>Clients report (up to 100 rows)</li>
-            <li>One-click manual refresh</li>
-            <li>Read-only Jobber OAuth 2.0</li>
-            <li>Zero account signup required</li>
-          </ul>
+          <div class="trades-strip">
+            <div class="trades-label">Made for real field-service crews running on Jobber</div>
+            <div class="trade-pills">
+              <span class="trade-pill">Lawn &amp; Landscape</span>
+              <span class="trade-pill">HVAC</span>
+              <span class="trade-pill">Plumbing</span>
+              <span class="trade-pill">Electrical</span>
+              <span class="trade-pill">Residential Cleaning</span>
+              <span class="trade-pill">Roofing</span>
+              <span class="trade-pill">Pressure Washing</span>
+              <span class="trade-pill">Tree &amp; Pool Care</span>
+            </div>
+          </div>
         </div>
-        <div>
-          <!-- Replace href with Google Workspace Marketplace URL once approved -->
-          <a class="btn btn-outline btn-block" href="mailto:support@jobbersyncapp.com?subject=JobberSync%20Early%20Access">In Review — Email for Early Access</a>
-          <p class="btn-note">Currently under Google Workspace Marketplace &amp; Jobber review. Email us to test early.</p>
-        </div>
-      </div>
-      <div class="card featured">
-        <div>
-          <h3>Pro</h3>
-          <p class="price">$29/mo or $249/yr</p>
-          <ul>
-            <li>All 5 reports: Clients, Jobs, Invoices, Quotes &amp; Visits</li>
-            <li>Unlimited rows &amp; automated scheduled sync</li>
-            <li>Formula-safe writes &amp; Executive Dashboard ready</li>
-            <li>14-day refund policy; billed via Creem (Merchant of Record)</li>
-          </ul>
-        </div>
-        <div>
-          <a class="btn btn-primary btn-block" href="https://www.creem.io/product/prod_NhsT7i6uNY6jY4nws8Hye" target="_blank" rel="noopener">Upgrade to Pro ($29/mo)</a>
-          <p class="btn-note">Checkout via Creem &rarr; receive License Key instantly &rarr; paste in Google Sheets sidebar.</p>
-        </div>
-      </div>
-    </div>
 
-    <h2 id="guides">Reporting Guides for Jobber Operators</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <h3>Track Overdue Invoices &amp; Cash Flow</h3>
-          <p>Build a live Accounts Receivable aging sheet from Jobber Invoices in Google Sheets—no manual CSV exports.</p>
+        <!-- Interactive Sheet Preview -->
+        <div class="sheet-mockup" id="preview" aria-label="Interactive Google Sheets preview">
+          <div class="sheet-chrome">
+            <div class="sheet-chrome-left">
+              <span class="sheet-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sheet-title">Weekly_Ops_Tracker &mdash; Google Sheets</span>
+            </div>
+            <span class="sheet-live-pill">Auto-Synced &bull; Read-Only</span>
+          </div>
+
+          <div class="sheet-tabs" role="tablist" aria-label="Sample synced tabs">
+            <button type="button" class="sheet-tab active" role="tab" aria-selected="true" data-tab="dashboard">Jobber_Dashboard</button>
+            <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-tab="invoices">Jobber_Invoices</button>
+            <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-tab="visits">Jobber_Visits</button>
+            <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-tab="quotes">Jobber_Quotes</button>
+          </div>
+
+          <div class="sheet-body">
+            <!-- Tab 1: Dashboard -->
+            <div class="sheet-panel active" data-panel="dashboard">
+              <div class="kpi-mini-grid">
+                <div class="kpi-tile good">
+                  <div class="kpi-tile-label">Collected Cash</div>
+                  <div class="kpi-tile-val num">$131,850</div>
+                  <div class="kpi-tile-sub">Invoiced $148,420 &minus; AR</div>
+                </div>
+                <div class="kpi-tile danger">
+                  <div class="kpi-tile-label">Unpaid Balance Due</div>
+                  <div class="kpi-tile-val num">$16,570</div>
+                  <div class="kpi-tile-sub">9 invoices past due &rarr; chase today</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Quote Close Rate</div>
+                  <div class="kpi-tile-val num">46.8%</div>
+                  <div class="kpi-tile-sub">59 approved / 126 sent</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Crew Visit Completion</div>
+                  <div class="kpi-tile-val num">94.2%</div>
+                  <div class="kpi-tile-sub">341 completed / 362 scheduled</div>
+                </div>
+              </div>
+              <div class="mini-table-wrap">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>1-Click KPI</th>
+                      <th>Live Formula (Auto-Built)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Unpaid AR ($)</td>
+                      <td><code>=SUM(Jobber_Invoices!G2:G)</code></td>
+                    </tr>
+                    <tr>
+                      <td>Past-Due Count</td>
+                      <td><code>=COUNTIFS(Jobber_Invoices!G2:G,"&gt;0",E2:E,"*past*")</code></td>
+                    </tr>
+                    <tr>
+                      <td>Visit Completion</td>
+                      <td><code>=COUNTIF(Jobber_Visits!E2:E,"*COMPLET*")/COUNTA(...)</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 2: Invoices -->
+            <div class="sheet-panel" data-panel="invoices">
+              <div class="mini-table-wrap">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Inv #</th>
+                      <th>Client</th>
+                      <th>Status</th>
+                      <th>Total</th>
+                      <th>Balance Due</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">#1482</td>
+                      <td>Oakridge HOA</td>
+                      <td><span class="pill-status pill-red">PAST_DUE</span></td>
+                      <td class="num">$3,450.00</td>
+                      <td class="num"><strong>$3,450.00</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="num">#1489</td>
+                      <td>M. Henderson</td>
+                      <td><span class="pill-status pill-red">PAST_DUE</span></td>
+                      <td class="num">$1,400.00</td>
+                      <td class="num"><strong>$1,400.00</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="num">#1504</td>
+                      <td>Cedar Creek Apts</td>
+                      <td><span class="pill-status pill-amber">AWAITING</span></td>
+                      <td class="num">$2,180.00</td>
+                      <td class="num">$2,180.00</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#1508</td>
+                      <td>R. Kowalski</td>
+                      <td><span class="pill-status pill-green">PAID</span></td>
+                      <td class="num">$890.00</td>
+                      <td class="num">$0.00</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#1511</td>
+                      <td>Pinehurst Dental</td>
+                      <td><span class="pill-status pill-green">PAID</span></td>
+                      <td class="num">$1,625.00</td>
+                      <td class="num">$0.00</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#1514</td>
+                      <td>D. Morales</td>
+                      <td><span class="pill-status pill-red">PAST_DUE</span></td>
+                      <td class="num">$765.00</td>
+                      <td class="num"><strong>$765.00</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 3: Visits -->
+            <div class="sheet-panel" data-panel="visits">
+              <div class="mini-table-wrap">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Job #</th>
+                      <th>Client</th>
+                      <th>Status</th>
+                      <th>Assigned Crew</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">#812</td>
+                      <td>Maplewood Estates</td>
+                      <td><span class="pill-status pill-green">COMPLETED</span></td>
+                      <td>Mike R., Carlos G.</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#815</td>
+                      <td>T. Gallagher</td>
+                      <td><span class="pill-status pill-green">COMPLETED</span></td>
+                      <td>Jake P.</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#819</td>
+                      <td>Westside Plaza</td>
+                      <td><span class="pill-status pill-amber">UNCOMPLETED</span></td>
+                      <td>Devon L.</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#821</td>
+                      <td>K. Nguyen</td>
+                      <td><span class="pill-status pill-green">COMPLETED</span></td>
+                      <td>Mike R., Carlos G.</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#824</td>
+                      <td>Bayside Auto</td>
+                      <td><span class="pill-status pill-blue">SCHEDULED</span></td>
+                      <td>Jake P.</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#827</td>
+                      <td>S. Patterson</td>
+                      <td><span class="pill-status pill-green">COMPLETED</span></td>
+                      <td>Devon L.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 4: Quotes -->
+            <div class="sheet-panel" data-panel="quotes">
+              <div class="mini-table-wrap">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Quote #</th>
+                      <th>Client</th>
+                      <th>Status</th>
+                      <th>Estimate</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">#Q-409</td>
+                      <td>Northgate Storage</td>
+                      <td><span class="pill-status pill-amber">AWAITING</span></td>
+                      <td class="num"><strong>$6,800.00</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="num">#Q-412</td>
+                      <td>J. Alvarez</td>
+                      <td><span class="pill-status pill-green">APPROVED</span></td>
+                      <td class="num">$2,950.00</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#Q-415</td>
+                      <td>Summit Brewery</td>
+                      <td><span class="pill-status pill-amber">AWAITING</span></td>
+                      <td class="num"><strong>$4,250.00</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="num">#Q-418</td>
+                      <td>L. Whitman</td>
+                      <td><span class="pill-status pill-green">APPROVED</span></td>
+                      <td class="num">$1,480.00</td>
+                    </tr>
+                    <tr>
+                      <td class="num">#Q-420</td>
+                      <td>Briarwood Clinic</td>
+                      <td><span class="pill-status pill-red">CHANGES_REQ</span></td>
+                      <td class="num">$3,100.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-foot">
+            <span>Sample shop data &bull; Connects in 60 sec</span>
+            <code>spreadsheets.currentonly</code>
+          </div>
         </div>
-        <a href="jobber-overdue-invoices-sheets.html" style="margin-top:12px;font-weight:600">Read guide &rarr;</a>
       </div>
-      <div class="card">
-        <div>
-          <h3>Track Crew Visits &amp; Completion Rates</h3>
-          <p>Measure scheduled vs. completed Jobber visits per technician automatically inside Google Sheets.</p>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-bar" aria-label="Core guarantees">
+      <div class="container trust-items">
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">&#128274;</div>
+          <div>
+            <strong>100% Read-Only OAuth</strong>
+            <span>Physically cannot edit or delete a single job or client in Jobber.</span>
+          </div>
         </div>
-        <a href="jobber-visits-crew-schedule-sheets.html" style="margin-top:12px;font-weight:600">Read guide &rarr;</a>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">&#9729;</div>
+          <div>
+            <strong>Zero External Servers</strong>
+            <span>Runs inside your Google account. Your customer list never hits our database.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">&#128666;</div>
+          <div>
+            <strong>Includes Crew Visits</strong>
+            <span>The #1 report other connectors skip &mdash; track every truck &amp; tech.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon" aria-hidden="true">&#9201;</div>
+          <div>
+            <strong>Hourly or Nightly Refresh</strong>
+            <span>Fresh numbers waiting at 7 AM before morning dispatch.</span>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Pain Points: "One of Us" Empathy Section -->
+    <section class="section section-alt" id="pain">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker amber">Sound Familiar?</span>
+          <h2>You Started a Service Business to Run Crews &mdash; Not Fight Spreadsheets at 9 PM.</h2>
+          <p>Jobber is great in the field. But when it&rsquo;s Friday evening and you want to see real cash flow, crew output, and who owes you money in Google Sheets, every owner hits the exact same four headaches:</p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card">
+            <div>
+              <span class="pain-tag">Pain #1 &bull; Wasted Fridays</span>
+              <h3>The Manual CSV Copy-Paste Treadmill</h3>
+              <p>Exporting Clients, Jobs, and Invoices out of Jobber every week, pasting them into your master sheet, and watching your job-costing or payroll formulas explode into <code>#REF!</code> because one column shifted.</p>
+            </div>
+            <div class="pain-fix">
+              <strong>Fixed with JobberSync:</strong> Fixed-column tabs update only the raw data block. Your custom formulas, margin columns, and Looker Studio charts stay 100% intact.
+            </div>
+          </article>
+
+          <article class="pain-card">
+            <div>
+              <span class="pain-tag">Pain #2 &bull; Cash Bleed</span>
+              <h3>Completed Work Sitting Unpaid on the Street</h3>
+              <p>Your crews busted their tails, fuel and payroll already hit the bank, and $8,000+ in finished invoices is quietly aging past 30 days because nobody has time to click through Jobber filters every morning.</p>
+            </div>
+            <div class="pain-fix">
+              <strong>Fixed with JobberSync:</strong> Live <code>Jobber_Invoices</code> + red-flagged <code>Jobber_Dashboard</code> surfaces every unpaid dollar and past-due count automatically.
+            </div>
+          </article>
+
+          <article class="pain-card">
+            <div>
+              <span class="pain-tag">Pain #3 &bull; Crew Blind Spot</span>
+              <h3>Zero Visibility Into Scheduled vs. Completed Visits</h3>
+              <p>Most Jobber connectors stop at Clients and Invoices. They don&rsquo;t pull <strong>Visits</strong> &mdash; leaving you guessing which truck crushed its route and which jobs keep getting pushed to next week.</p>
+            </div>
+            <div class="pain-fix">
+              <strong>Fixed with JobberSync:</strong> Native <code>Jobber_Visits</code> report pulls Visit Status, Start/End/Completed timestamps, and Assigned Crew straight into Sheets.
+            </div>
+          </article>
+
+          <article class="pain-card">
+            <div>
+              <span class="pain-tag">Pain #4 &bull; Software Bloat</span>
+              <h3>Paying $100+/mo for Zapier Duct Tape or Bloated BI</h3>
+              <p>You shouldn&rsquo;t need a weekend debugging Zapier task limits, paying per-row overages, or handing your entire client list over to some third-party analytics server just to refresh a spreadsheet.</p>
+            </div>
+            <div class="pain-fix">
+              <strong>Fixed with JobberSync:</strong> Flat <strong>$29/mo</strong> (less than $1/day). Unlimited rows, zero Zapier, zero external servers, set up in 60 seconds.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30-Second Live Demo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">See It Work &mdash; No Sales Call Needed</span>
+          <h2>From Blank Google Sheet to Live Jobber Numbers in 30 Seconds</h2>
+          <p>No demos to book. No hoops to jump through. Watch the actual read-only Jobber OAuth connection and one-click sync running live inside Google Sheets.</p>
+        </div>
+
+        <div class="demo-frame">
+          <div class="video-wrap" id="demoPlayer" onclick="loadDemoVideo()" role="button" tabindex="0" aria-label="Play 30-second live demo video">
+            <img class="video-thumb" src="https://i.ytimg.com/vi/eWBs6qTI1PY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/eWBs6qTI1PY/hqdefault.jpg'" alt="JobberSync Connector 30-Second Live Demo">
+            <div class="play-overlay">
+              <div class="play-btn"><div class="play-tri"></div></div>
+              <span class="play-label">Play 30-Second Live Walkthrough</span>
+            </div>
+          </div>
+
+          <div class="demo-steps">
+            <div class="demo-step">
+              <div class="demo-step-num">STEP 01 &bull; 0:00</div>
+              <strong>Open Sidebar in Sheets</strong>
+              <p>Launch JobberSync directly inside the Google Sheet you already use for bookkeeping or ops.</p>
+            </div>
+            <div class="demo-step">
+              <div class="demo-step-num">STEP 02 &bull; 0:10</div>
+              <strong>Connect Read-Only OAuth</strong>
+              <p>Approve official Jobber read-only access in two clicks. Zero passwords shared, zero write risk.</p>
+            </div>
+            <div class="demo-step">
+              <div class="demo-step-num">STEP 03 &bull; 0:25</div>
+              <strong>Sync + Build Dashboard</strong>
+              <p>Pull all 5 tabs and generate your live Executive Dashboard automatically on schedule.</p>
+            </div>
+          </div>
+
+          <p class="demo-yt-link">
+            Prefer YouTube directly? <a href="https://www.youtube.com/watch?v=eWBs6qTI1PY" target="_blank" rel="noopener"><strong>Watch in 2K on YouTube &rarr;</strong></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Inside v2 -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Built for Real Ops &mdash; v2 Ready</span>
+          <h2>Everything Your Shop Needs to Run by the Numbers</h2>
+          <p>Zero fluff features you&rsquo;ll never touch. Just the exact reports, filters, and automation home-service owners and bookkeepers actually use every week.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#128202;</div>
+            <h3>All 5 Core Jobber Reports</h3>
+            <p>Sync <code>Jobber_Clients</code>, <code>Jobber_Jobs</code>, <code>Jobber_Invoices</code>, <code>Jobber_Quotes</code>, and <code>Jobber_Visits</code> (with Assigned Crew) in clean, flat tables.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#9889;</div>
+            <h3>1-Click Executive Dashboard</h3>
+            <p>Hit one button to build <code>Jobber_Dashboard</code> with 13 live formulas: Total Invoiced, Collected Cash, Unpaid Balance Due, Past-Due Count, Quote Close Rate &amp; Crew Completion %.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#128736;</div>
+            <h3>Formula-Safe Refreshes</h3>
+            <p>Fixed column layouts mean your right-hand job-costing formulas, commission calcs, pivot tables, and Looker Studio charts never break when new rows sync in.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#128338;</div>
+            <h3>Hourly or Nightly Auto-Sync</h3>
+            <p>Set your schedule once &mdash; every hour or daily at 3 AM UTC &mdash; and let JobberSync refresh your tabs while you sleep. Includes full Sync History logging.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#128269;</div>
+            <h3>Filters, Column Picker &amp; Preview</h3>
+            <p>Want only <code>Unpaid</code> or <code>Past Due</code> invoices? Pick specific status filters, select only the columns you need, preview sample rows, or target a custom tab.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">&#128737;</div>
+            <h3>Zero-Backend Privacy</h3>
+            <p>Runs 100% natively in Google Apps Script with only 4 minimal scopes (<code>spreadsheets.currentonly</code>). Your customer list never sits on our servers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive ROI Calculator -->
+    <section class="section" id="roi">
+      <div class="container">
+        <div class="roi-box">
+          <div>
+            <span class="section-kicker" style="color:#86efac">Straight-Talk ROI Math</span>
+            <h2>Does $29/Month Actually Pay for Itself?</h2>
+            <p class="roi-lead">Slide to match your shop. Whether it&rsquo;s you on Sunday night or an office manager / bookkeeper on the clock, the math isn&rsquo;t even close.</p>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="roiHours">Hours/week spent exporting &amp; cleaning Jobber CSVs</label>
+                <span class="slider-val num" id="roiHoursVal">2.5 hrs/wk</span>
+              </div>
+              <input class="roi-range" type="range" id="roiHours" min="0.5" max="10" step="0.5" value="2.5">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="roiRate">Your (or your office admin&rsquo;s) hourly value</label>
+                <span class="slider-val num" id="roiRateVal">$65 / hr</span>
+              </div>
+              <input class="roi-range" type="range" id="roiRate" min="25" max="150" step="5" value="65">
+            </div>
+
+            <div class="roi-note">
+              <strong>Even simpler math:</strong> Catch <strong>ONE</strong> forgotten <strong>$350</strong> past-due invoice using the overdue tracker, and JobberSync Pro just paid for an <strong>entire year</strong> ($249/yr) &mdash; with <strong>$100</strong> left in your pocket.
+            </div>
+          </div>
+
+          <div class="roi-output">
+            <div class="roi-output-top">Estimated Monthly Savings</div>
+            <div class="roi-big-num num" id="roiNet">$675 / mo</div>
+            <p class="roi-big-sub" id="roiSub">Pays for itself in about <strong>1.3 days</strong> (~24x return).</p>
+
+            <div class="roi-breakdown">
+              <div class="roi-row">
+                <span>Admin time handed back</span>
+                <strong class="num" id="roiHrsMo">10.8 hrs / mo</strong>
+              </div>
+              <div class="roi-row">
+                <span>Monthly admin time value</span>
+                <strong class="num" id="roiGross">$704 / mo</strong>
+              </div>
+              <div class="roi-row">
+                <span>JobberSync Pro flat rate</span>
+                <strong class="num">$29 / mo ($0.96/day)</strong>
+              </div>
+              <div class="roi-row highlight">
+                <span>Net yearly value kept in your shop</span>
+                <strong class="num" id="roiYear">+$8,100 / yr</strong>
+              </div>
+            </div>
+
+            <a class="btn btn-primary btn-block" href="https://www.creem.io/product/prod_NhsT7i6uNY6jY4nws8Hye" target="_blank" rel="noopener">Lock In Pro at $29/mo &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">No Fluff Comparison</span>
+          <h2>How JobberSync Stacks Up Against the Usual Options</h2>
+          <p>Compare flat-rate reliability against Friday CSV headaches, flaky Zapier chains, and bloated enterprise dashboards.</p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>What Matters to Your Shop</th>
+                <th>Manual CSV Exports</th>
+                <th>Zapier / Make Zaps</th>
+                <th>Generic BI Connectors</th>
+                <th class="col-us">JobberSync Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monthly Cost</strong></td>
+                <td>&ldquo;Free&rdquo; (2&ndash;4 hrs/wk of your life)</td>
+                <td>$49&ndash;$100+/mo + task fees</td>
+                <td>$79&ndash;$199+/mo</td>
+                <td class="col-us num">$29/mo flat ($249/yr)</td>
+              </tr>
+              <tr>
+                <td><strong>Setup Time</strong></td>
+                <td>Every single Friday</td>
+                <td>Hours wiring &amp; fixing breaks</td>
+                <td>30&ndash;60 min + new logins</td>
+                <td class="col-us">60 seconds inside Sheets</td>
+              </tr>
+              <tr>
+                <td><strong>Syncs Jobber Visits &amp; Crew</strong></td>
+                <td>Manual export only</td>
+                <td><span class="no-badge">Painful / partial</span></td>
+                <td><span class="no-badge">Often missing</span></td>
+                <td class="col-us"><span class="yes-badge">&#10003; Built-in native tab</span></td>
+              </tr>
+              <tr>
+                <td><strong>Formula-Safe (No #REF!)</strong></td>
+                <td><span class="no-badge">Breaks when columns shift</span></td>
+                <td>Fragile row appends</td>
+                <td>Varies</td>
+                <td class="col-us"><span class="yes-badge">&#10003; Fixed columns always</span></td>
+              </tr>
+              <tr>
+                <td><strong>Client Data Leaves Google?</strong></td>
+                <td>Downloaded to laptop</td>
+                <td><span class="no-badge">Passes through 3rd party</span></td>
+                <td><span class="no-badge">Stored on their servers</span></td>
+                <td class="col-us"><span class="yes-badge">&#10003; Zero external database</span></td>
+              </tr>
+              <tr>
+                <td><strong>1-Click Executive Dashboard</strong></td>
+                <td><span class="no-badge">Build from scratch</span></td>
+                <td><span class="no-badge">No</span></td>
+                <td>Locked in their UI</td>
+                <td class="col-us"><span class="yes-badge">&#10003; Built in your Sheet</span></td>
+              </tr>
+              <tr>
+                <td><strong>Per-Row / Task Overages</strong></td>
+                <td>None</td>
+                <td><span class="no-badge">Yes &mdash; spikes in busy season</span></td>
+                <td><span class="no-badge">Row / seat tiers</span></td>
+                <td class="col-us"><span class="yes-badge">&#10003; Unlimited rows, flat rate</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insider / Builder Note -->
+    <section class="section section-warm">
+      <div class="container">
+        <div class="insider-card">
+          <div>
+            <span class="section-kicker amber">Straight From the Builder</span>
+            <h2>Built Like a Good Tool in Your Truck &mdash; Simple, Tough, No Subscriptions You Regret.</h2>
+            <p>Most SaaS tools aimed at contractors feel like they were priced by people who have never chased a 45-day unpaid invoice or scheduled three crews in pouring rain. They slap on a $149/mo tag, lock basic reports behind &ldquo;Enterprise&rdquo; tiers, and charge extra when your busy season hits.</p>
+            <p>JobberSync Connector was built with the opposite rulebook: <strong>one honest flat price ($29/mo)</strong>, strictly read-only access so it can <strong>never</strong> mess up your live Jobber schedule, zero external servers hoarding your client list, and direct email support from the person who actually writes the code.</p>
+            <p>If a column or filter could save your office an extra 20 minutes a week, email <a href="mailto:support@jobbersyncapp.com"><strong>support@jobbersyncapp.com</strong></a> &mdash; real human reply, no ticket maze.</p>
+          </div>
+
+          <div class="security-box">
+            <h3>Our 4 Non-Negotiable Promises</h3>
+            <ul class="security-list">
+              <li><span class="check-ico">&#10003;</span><span><strong>Never writes to Jobber:</strong> Official read-only OAuth 2.0 scopes only.</span></li>
+              <li><span class="check-ico">&#10003;</span><span><strong>Only touches the active Sheet:</strong> Uses Google&rsquo;s strictest <code>spreadsheets.currentonly</code> scope &mdash; we can&rsquo;t see your other Drive files.</span></li>
+              <li><span class="check-ico">&#10003;</span><span><strong>Zero client data stored:</strong> Tokens stay privately inside your own Google account.</span></li>
+              <li><span class="check-ico">&#10003;</span><span><strong>1-Click disconnect &amp; cancel:</strong> Leave anytime with zero phone calls or runaround.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">Simple Flat Pricing &mdash; Zero Per-Row Surprises</span>
+          <h2>Costs Less Than a Coffee &amp; Biscuit for One Crew Guy</h2>
+          <p>One flat price for your whole Jobber account. Unlimited trucks, unlimited rows, no busy-season overage bills.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Plan -->
+          <div class="price-card">
+            <div>
+              <h3>Starter (Free)</h3>
+              <p class="price-subtitle">Test the read-only Jobber connection on your Client list.</p>
+              <div class="price-amount">
+                <span class="price-big num">$0</span>
+                <span class="price-period">/ forever</span>
+              </div>
+              <ul class="price-list">
+                <li><span class="check-ico">&#10003;</span><span>Clients report (up to 100 rows)</span></li>
+                <li><span class="check-ico">&#10003;</span><span>1-click manual refresh in sidebar</span></li>
+                <li><span class="check-ico">&#10003;</span><span>Official Read-Only Jobber OAuth 2.0</span></li>
+                <li><span class="check-ico">&#10003;</span><span>Zero third-party account signup</span></li>
+              </ul>
+            </div>
+            <div>
+              <!-- Replace href with Google Workspace Marketplace URL once approved -->
+              <a class="btn btn-outline btn-block" href="mailto:support@jobbersyncapp.com?subject=JobberSync%20Early%20Access">Email for Early Access</a>
+              <p class="btn-note">Currently under Google Workspace Marketplace &amp; Jobber review. Email us and we&rsquo;ll get you testing right away.</p>
+            </div>
+          </div>
+
+          <!-- Pro Plan -->
+          <div class="price-card featured">
+            <div>
+              <span class="best-tag">Best Value &bull; Less Than $1/Day</span>
+              <h3>JobberSync Pro</h3>
+              <p class="price-subtitle">Full automated cash-flow, quote &amp; crew-visit reporting for active home-service shops.</p>
+              <div class="price-amount">
+                <span class="price-big num">$29</span>
+                <span class="price-period">/ month flat</span>
+              </div>
+              <div class="price-alt-line num">Annual option: $249/yr ($20.75/mo &mdash; save $99/yr!)</div>
+
+              <ul class="price-list">
+                <li><span class="check-ico">&#10003;</span><span><strong>All 5 Jobber reports:</strong> Clients, Jobs, Invoices, Quotes &amp; <strong>Visits (Crew Schedule)</strong></span></li>
+                <li><span class="check-ico">&#10003;</span><span><strong>Unlimited rows</strong> &mdash; never pay per-row or busy-season overages</span></li>
+                <li><span class="check-ico">&#10003;</span><span><strong>1-Click Executive Dashboard</strong> (Cash collected, Unpaid AR, Past-Due count, Close Rate, Visit %)</span></li>
+                <li><span class="check-ico">&#10003;</span><span><strong>Hourly or Daily auto-sync</strong> &mdash; fresh numbers ready before 7 AM dispatch</span></li>
+                <li><span class="check-ico">&#10003;</span><span><strong>Status filters, Column Picker, Live Preview</strong> &amp; custom tab targeting</span></li>
+                <li><span class="check-ico">&#10003;</span><span><strong>Formula-safe writes</strong> &mdash; never breaks your custom margin/payroll formulas</span></li>
+                <li><span class="check-ico">&#10003;</span><span><strong>Direct human email support</strong> + 14-day full refund guarantee</span></li>
+              </ul>
+            </div>
+            <div>
+              <a class="btn btn-primary btn-lg btn-block" href="https://www.creem.io/product/prod_NhsT7i6uNY6jY4nws8Hye" target="_blank" rel="noopener">Get Pro Instant Access &mdash; $29/mo &rarr;</a>
+              <p class="btn-note">Secure checkout via Creem (Merchant of Record) &rarr; Instant License Key &rarr; Paste in Google Sheets sidebar &amp; sync in 60 seconds.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 14-Day Money-Back Guarantee -->
+        <div class="guarantee-banner">
+          <div class="guarantee-seal" aria-hidden="true">
+            <span>14</span>
+            <span>DAYS</span>
+          </div>
+          <div>
+            <h4>100% No-BS 14-Day Money-Back Guarantee</h4>
+            <p>Hook it up to your real Jobber account this week. If it doesn&rsquo;t wipe out your Friday CSV exports and give you a clearer picture of your unpaid invoices and crew visits, email <a href="mailto:support@jobbersyncapp.com"><strong>support@jobbersyncapp.com</strong></a> within 14 days for a full refund. Every penny back &mdash; no hoops, no awkward phone call.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">Straight Answers</span>
+          <h2>Common Questions From Jobber Owners</h2>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Can JobberSync accidentally edit or delete anything in my Jobber?</h3>
+            <p><strong>Never.</strong> JobberSync only requests official read-only OAuth 2.0 permissions from Jobber. It is technically impossible for the add-on to change a schedule, edit an invoice, or delete a client.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Do you store my client list or revenue numbers on your servers?</h3>
+            <p><strong>No.</strong> There is zero external database. JobberSync runs natively inside your own Google account via Google Apps Script and only touches the single active spreadsheet you open (<code>spreadsheets.currentonly</code>).</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Will syncing wipe out my custom formulas or job-costing columns?</h3>
+            <p><strong>No.</strong> Synced tabs keep a fixed column order and update only the synced data columns. Any custom formulas you put in right-hand columns, separate tabs, or Looker Studio dashboards keep working automatically.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Do I need Zapier, a developer, or technical skills to set this up?</h3>
+            <p><strong>Not at all.</strong> Open Google Sheets, paste your Pro license key into the sidebar, click <em>Connect Jobber</em>, and pick your reports. Most owners are looking at live numbers in under 60 seconds.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Does it work for both US and Canadian Jobber businesses?</h3>
+            <p><strong>Yes.</strong> JobberSync connects directly to Jobber&rsquo;s official GraphQL API and works for service businesses across the United States, Canada, and anywhere Jobber operates.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How do cancellations and refunds work?</h3>
+            <p>You can cancel anytime in one click using the customer portal link in your Creem receipt email. And if you&rsquo;re within 14 days of your initial purchase, just email <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a> for a 100% refund.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reporting Guides -->
+    <section class="section" id="guides">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Free Copy-Paste Playbooks</span>
+          <h2>Reporting Guides for Jobber Operators</h2>
+          <p>Exact column maps and copy-paste Google Sheets formulas to get your cash flow and crew tracking dialed in today.</p>
+        </div>
+
+        <div class="guides-grid">
+          <article class="guide-card">
+            <div>
+              <h3>Track Overdue Invoices &amp; Real Cash Flow in Google Sheets</h3>
+              <p>Build a live Accounts Receivable aging &amp; past-due alert tracker straight from <code>Jobber_Invoices</code> &mdash; with zero manual CSV exports.</p>
+            </div>
+            <a class="guide-link" href="jobber-overdue-invoices-sheets.html">Read the Overdue Invoices Guide &rarr;</a>
+          </article>
+
+          <article class="guide-card">
+            <div>
+              <h3>Track Crew Visits &amp; Technician Completion Rates</h3>
+              <p>See scheduled vs. completed Jobber visits per technician automatically using native <code>Jobber_Visits</code> sync.</p>
+            </div>
+            <a class="guide-link" href="jobber-visits-crew-schedule-sheets.html">Read the Crew Visits Guide &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Conversion CTA Band -->
+    <section class="cta-band">
+      <div class="container">
+        <h2>Take Back Your Friday Nights &amp; See Every Dollar Owed.</h2>
+        <p>Hook up JobberSync Pro in 60 seconds. Less than $1/day, zero external servers, strictly read-only, and backed by a 14-day no-questions-asked refund.</p>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-lg" href="https://www.creem.io/product/prod_NhsT7i6uNY6jY4nws8Hye" target="_blank" rel="noopener">Get JobberSync Pro &mdash; $29/mo &rarr;</a>
+          <a class="btn btn-ghost-light btn-lg" href="#demo">&#9654; Watch 30-Sec Demo</a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer>
-    <p>&copy; 2026 JobberSync Connector. Independent third-party integration; not affiliated with Jobber or Google LLC. Support: <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a></p>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <a href="/" class="brand">
+          <img src="favicon.png" alt="JobberSync Connector" width="26" height="26">
+          <span>JobberSync Connector</span>
+        </a>
+        <div class="footer-links">
+          <a href="#demo">Demo</a>
+          <a href="#pricing">Pricing</a>
+          <a href="jobber-overdue-invoices-sheets.html">Invoices Guide</a>
+          <a href="jobber-visits-crew-schedule-sheets.html">Visits Guide</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">&copy; 2026 JobberSync Connector. Independent third-party Google Sheets integration; not affiliated with or endorsed by Jobber (Octopusapp Inc.) or Google LLC.</p>
+    </div>
   </footer>
+
   <script>
+    // Lazy-load 30-second YouTube demo
     function loadDemoVideo() {
       var el = document.getElementById('demoPlayer');
+      if (!el || el.dataset.loaded === '1') return;
+      el.dataset.loaded = '1';
       el.onclick = null;
       el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/eWBs6qTI1PY?autoplay=1&rel=0" title="JobberSync Connector — 30-Second Live Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     }
+
+    var demoEl = document.getElementById('demoPlayer');
+    if (demoEl) {
+      demoEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          loadDemoVideo();
+        }
+      });
+    }
+
+    // Interactive Sheet Mockup Tabs
+    (function () {
+      var tabs = document.querySelectorAll('.sheet-tab');
+      var panels = document.querySelectorAll('.sheet-panel');
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            var active = t === btn;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-panel') === target);
+          });
+        });
+      });
+    })();
+
+    // Interactive ROI Calculator
+    (function () {
+      var hoursInput = document.getElementById('roiHours');
+      var rateInput = document.getElementById('roiRate');
+      if (!hoursInput || !rateInput) return;
+
+      var fmtMoney = function (n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      };
+
+      function updateRoi() {
+        var hrsWk = parseFloat(hoursInput.value) || 2.5;
+        var rate = parseFloat(rateInput.value) || 65;
+        var hrsMo = hrsWk * 4.33;
+        var gross = hrsMo * rate;
+        var cost = 29;
+        var net = Math.max(0, gross - cost);
+        var yearly = net * 12;
+        var multiple = Math.max(1, Math.round(gross / cost));
+        var paybackDays = Math.max(0.5, (cost / gross) * 30);
+
+        document.getElementById('roiHoursVal').textContent = hrsWk.toFixed(1).replace(/\.0$/, '') + ' hrs/wk';
+        document.getElementById('roiRateVal').textContent = '$' + rate + ' / hr';
+        document.getElementById('roiHrsMo').textContent = hrsMo.toFixed(1) + ' hrs / mo';
+        document.getElementById('roiGross').textContent = fmtMoney(gross) + ' / mo';
+        document.getElementById('roiNet').textContent = fmtMoney(net) + ' / mo';
+        document.getElementById('roiYear').textContent = '+' + fmtMoney(yearly) + ' / yr';
+        document.getElementById('roiSub').innerHTML =
+          'Pays for itself in about <strong>' + paybackDays.toFixed(1) + ' days</strong> (~' + multiple + 'x return).';
+      }
+
+      hoursInput.addEventListener('input', updateRoi);
+      rateInput.addEventListener('input', updateRoi);
+      updateRoi();
+    })();
   </script>
 </body>
 </html>
