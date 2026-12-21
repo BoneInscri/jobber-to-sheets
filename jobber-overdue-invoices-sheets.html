@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261221b">
+  <link rel="stylesheet" href="styles.css?v=20261221c">
 </head>
 <body>
   <div class="topbar">
@@ -48,7 +48,7 @@
     <div class="container-narrow">
       <span class="section-kicker amber">Jobber Cash-Flow Playbook</span>
       <h1>How to Track Jobber Overdue Invoices &amp; Real Cash Flow in Google Sheets</h1>
-      <p>If you run a lawn care, HVAC, plumbing, electrical, or cleaning crew on Jobber, unpaid invoices quietly drain your bank account while payroll keeps hitting every Friday. Here&rsquo;s how to put your AR on autopilot &mdash; with zero manual CSV exports.</p>
+      <p>If you run a lawn care, HVAC, plumbing, electrical, or cleaning crew on Jobber, unpaid invoices quietly drain your bank account while payroll hits every Friday. Stop clicking <em>Receive CSV</em> and waiting 15 minutes for Jobber to email attachments &mdash; here&rsquo;s how to put your AR on autopilot.</p>
     </div>
   </section>
 
@@ -67,7 +67,7 @@ Collected Cash ($):     =IFERROR(SUM(Jobber_Invoices!F2:F) - SUM(Jobber_Invoices
 Past-Due Invoices (#):  =IFERROR(COUNTIFS(Jobber_Invoices!G2:G, "&gt;0", Jobber_Invoices!E2:E, "*past*"), 0)</code></pre>
 
       <div class="callout-box">
-        <strong>Pro Tip for Busy Owners:</strong> In JobberSync v2, you can filter directly for <code>Unpaid</code> or <code>Past Due</code> invoices inside the sidebar and write a focused &ldquo;Call List&rdquo; tab for your office manager every Monday morning.
+        <strong>Pro Tip for Busy Owners:</strong> In JobberSync v2, filter directly for <code>Unpaid</code> or <code>Past Due</code> invoices inside the sidebar and write a focused &ldquo;Call List&rdquo; tab &mdash; then share that Google Sheet view-only with your office manager or bookkeeper without buying an extra Jobber admin seat.
       </div>
 
       <h2>3. Catch One Overdue Invoice &amp; Pay for an Entire Year</h2>
