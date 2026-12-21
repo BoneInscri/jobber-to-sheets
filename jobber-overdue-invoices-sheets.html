@@ -67,7 +67,7 @@ Collected Cash ($):     =IFERROR(SUM(Jobber_Invoices!F2:F) - SUM(Jobber_Invoices
 Past-Due Invoices (#):  =IFERROR(COUNTIFS(Jobber_Invoices!G2:G, "&gt;0", Jobber_Invoices!E2:E, "*past*"), 0)</code></pre>
 
       <div class="callout-box">
-        <strong>Pro Tip (Built-In v2.2.2 Playbook):</strong> Hit <strong>Build AR Call List</strong> in the JobberSync sidebar to auto-generate <code>AR_Call_List</code> (with 1&ndash;30 / 31&ndash;60 / 60+ day aging buckets) plus a persistent <code>Call_Notes</code> tab linked by Invoice # so notes never drift when invoices are paid &mdash; then share view-only with your office manager or bookkeeper for $0 extra Jobber seats.
+        <strong>Pro Tip (Built-In v2.2.3 Playbook):</strong> Hit <strong>Build AR Call List</strong> in the JobberSync sidebar to auto-generate <code>AR_Call_List</code> (sent unpaid invoices only &mdash; excludes unsent drafts &amp; bad debt, with 1&ndash;30 / 31&ndash;60 / 60+ day aging buckets) plus a persistent <code>Call_Notes</code> tab linked by Invoice # so notes never drift when invoices are paid &mdash; then share view-only with your office manager or bookkeeper for $0 extra Jobber seats.
       </div>
 
       <h2>3. Catch One Overdue Invoice &amp; Pay for an Entire Year</h2>
