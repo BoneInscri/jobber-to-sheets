@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>How to Track Jobber Overdue Invoices &amp; Cash Flow in Google Sheets | JobberSync Connector</title>
-  <meta name="description" content="Stop manually exporting Jobber invoice CSVs every Friday. Automatically sync Jobber Invoices into Google Sheets to track unpaid balances, overdue AR, and real cash flow.">
+  <title>How to Track Jobber Overdue Invoices &amp; Cash Flow in Google Sheets&trade; | JobberSync Connector</title>
+  <meta name="description" content="Stop manually exporting Jobber invoice CSVs every Friday. Automatically sync Jobber Invoices into Google Sheets&trade; to track unpaid balances, overdue AR, and real cash flow.">
   <meta name="theme-color" content="#0f233c">
   <link rel="canonical" href="https://jobbersyncapp.com/jobber-overdue-invoices-sheets.html">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -47,7 +47,7 @@
   <section class="article-hero">
     <div class="container-narrow">
       <span class="section-kicker amber">Jobber Cash-Flow Playbook</span>
-      <h1>How to Track Jobber Overdue Invoices &amp; Real Cash Flow in Google Sheets</h1>
+      <h1>How to Track Jobber Overdue Invoices &amp; Real Cash Flow in Google Sheets&trade;</h1>
       <p>If you run a lawn care, HVAC, plumbing, electrical, or cleaning crew on Jobber, unpaid invoices quietly drain your bank account while payroll hits every Friday. Stop clicking <em>Receive CSV</em> and waiting 15 minutes for Jobber to email attachments &mdash; here&rsquo;s how to put your AR on autopilot.</p>
     </div>
   </section>
@@ -55,7 +55,7 @@
   <main class="article-body">
     <div class="container-narrow">
       <h2>1. Sync Live Jobber Invoices Without Breaking Your Formulas</h2>
-      <p>With <strong>JobberSync Connector</strong>, your invoices sync straight into a fixed-column <code>Jobber_Invoices</code> tab inside Google Sheets using official read-only Jobber OAuth 2.0:</p>
+      <p>With <strong>JobberSync Connector</strong>, your invoices sync straight into a fixed-column <code>Jobber_Invoices</code> tab inside Google Sheets&trade; using official read-only Jobber OAuth 2.0:</p>
       <pre><code>Invoice ID | Invoice Number | Subject | Client Name | Status | Total ($) | Balance Due ($) | Issued Date | Due Date | Updated At | Subtotal ($) | Tax ($) | Discount ($) | Salesperson</code></pre>
       <p>Because column positions never shift and only the synced data columns update, any formula, commission sheet, or Looker Studio dashboard referencing <code>Jobber_Invoices!F:G</code> stays accurate after every hourly or nightly refresh.</p>
 
@@ -99,7 +99,7 @@ Past-Due Invoices (#):  =IFERROR(COUNTIFS(Jobber_Invoices!G2:G, "&gt;0", Jobber_
           <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a>
         </div>
       </div>
-      <p class="footer-disclaimer">&copy; 2026 JobberSync Connector. Independent third-party integration; not affiliated with Jobber or Google LLC.</p>
+      <p class="footer-disclaimer">&copy; 2026 JobberSync Connector. Independent third-party integration; not affiliated with Jobber or Google LLC. Google Sheets&trade; is a trademark of Google LLC.</p>
     </div>
   </footer>
 </body>

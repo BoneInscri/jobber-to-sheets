@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>How to Track Jobber Visits &amp; Crew Completion Rates in Google Sheets | JobberSync Connector</title>
-  <meta name="description" content="Sync Jobber Visits and assigned crew members directly into Google Sheets. Track technician completion rates, uncompleted stops, and weekly truck capacity automatically.">
+  <title>How to Track Jobber Visits &amp; Crew Completion Rates in Google Sheets&trade; | JobberSync Connector</title>
+  <meta name="description" content="Sync Jobber Visits and assigned crew members directly into Google Sheets&trade;. Track technician completion rates, uncompleted stops, and weekly truck capacity automatically.">
   <meta name="theme-color" content="#0f233c">
   <link rel="canonical" href="https://jobbersyncapp.com/jobber-visits-crew-schedule-sheets.html">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -47,8 +47,8 @@
   <section class="article-hero">
     <div class="container-narrow">
       <span class="section-kicker">Crew Accountability Playbook</span>
-      <h1>How to Track Jobber Visits &amp; Crew Completion Rates in Google Sheets</h1>
-      <p>Most Jobber connectors (and Zapier) skip native Visits &mdash; leaving field-service owners blind to what actually got done in the field and forcing Friday &ldquo;Receive CSV&rdquo; email waits. <strong>JobberSync Connector</strong> pulls full live + historical <strong>Jobber Visits &amp; Assigned Users</strong> straight into Google Sheets.</p>
+      <h1>How to Track Jobber Visits &amp; Crew Completion Rates in Google Sheets&trade;</h1>
+      <p>Most Jobber connectors (and Zapier) skip native Visits &mdash; leaving field-service owners blind to what actually got done in the field and forcing Friday &ldquo;Receive CSV&rdquo; email waits. <strong>JobberSync Connector</strong> pulls full live + historical <strong>Jobber Visits &amp; Assigned Users</strong> straight into Google Sheets&trade;.</p>
     </div>
   </section>
 
@@ -59,7 +59,7 @@
       <pre><code>Visit ID | Title | Job Number | Client Name | Visit Status | Start At | End At | Completed At | Assigned Users</code></pre>
 
       <h2>2. Instant Crew KPI Formulas</h2>
-      <p>Use these simple Google Sheets formulas (or click <strong>Build Executive Dashboard</strong> in JobberSync v2) to track team output across crews or technicians:</p>
+      <p>Use these simple Google Sheets&trade; formulas (or click <strong>Build Executive Dashboard</strong> in JobberSync v2) to track team output across crews or technicians:</p>
       <pre><code>Total Visits Logged:      =IFERROR(COUNTA(Jobber_Visits!A2:A), 0)
 Completed Visits:         =IFERROR(COUNTIF(Jobber_Visits!E2:E, "*COMPLET*"), 0)
 Overall Completion Rate:  =IFERROR(COUNTIF(Jobber_Visits!E2:E, "*COMPLET*")/COUNTA(Jobber_Visits!A2:A), 0)
@@ -98,7 +98,7 @@ Visits Assigned to Mike:  =IFERROR(COUNTIF(Jobber_Visits!I2:I, "*Mike*"), 0)</co
           <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a>
         </div>
       </div>
-      <p class="footer-disclaimer">&copy; 2026 JobberSync Connector. Independent third-party integration; not affiliated with Jobber or Google LLC.</p>
+      <p class="footer-disclaimer">&copy; 2026 JobberSync Connector. Independent third-party integration; not affiliated with Jobber or Google LLC. Google Sheets&trade; is a trademark of Google LLC.</p>
     </div>
   </footer>
 </body>
