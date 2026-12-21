@@ -86,8 +86,8 @@
           </div>
 
           <div class="hero-micro">
-            <span><strong class="check-ico">&#10003;</strong> Less than $1/day ($29/mo flat)</span>
-            <span><strong class="check-ico">&#10003;</strong> Long-Term Maintenance &amp; Updates</span>
+            <span><strong class="check-ico">&#10003;</strong> Early Access Live Today ($29/mo flat)</span>
+            <span><strong class="check-ico">&#10003;</strong> One-Way Read-Only (Jobber &rarr; Sheets)</span>
             <span><strong class="check-ico">&#10003;</strong> 14-Day Money-Back Guarantee</span>
           </div>
 
@@ -502,7 +502,7 @@
                   <h3>Monday 7 AM Overdue Collections Call List</h3>
                 </div>
               </div>
-              <p>1-click builds <code>AR_Call_List</code> sorted largest balance first with <code>1&ndash;30 / 31&ndash;60 / 60+</code> day aging buckets. Call logs live in a persistent <code>Call_Notes</code> tab linked by Invoice #, so notes <strong>never shift rows</strong> when invoices get paid.</p>
+              <p>1-click builds <code>AR_Call_List</code> (sent unpaid invoices only &mdash; automatically excludes unsent drafts &amp; bad debt) with <code>1&ndash;30 / 31&ndash;60 / 60+</code> day aging buckets. Call logs live in persistent <code>Call_Notes</code> linked by Invoice #, so notes <strong>never shift rows</strong>.</p>
             </div>
             <div class="playbook-payoff">
               <strong>Payoff:</strong> Collecting <strong>one</strong> forgotten $350 invoice pays for an entire year of JobberSync Pro ($249/yr).
@@ -613,7 +613,7 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">Built for Real Ops &mdash; v2.2.2 Live</span>
+          <span class="section-kicker">Built for Real Ops &mdash; v2.2.3 Live</span>
           <h2>Everything Your Shop Needs to Run by the Numbers</h2>
           <p>Zero fluff features you&rsquo;ll never touch. Just the exact reports, filters, 1-click playbooks, and automation home-service owners and bookkeepers actually use every week.</p>
         </div>
@@ -821,7 +821,7 @@
 
             <h2>We&rsquo;re Not Going Anywhere &mdash; Built to Run Your Shop Year After Year.</h2>
             <p>We know the #1 worry when a contractor tries an independent add-on: <em>&ldquo;What if the developer disappears in 6 months, or Jobber changes its API and my Monday morning sheet breaks?&rdquo;</em></p>
-            <p><strong>Here is our plain-spoken guarantee: JobberSync Connector is a long-term, actively maintained product &mdash; zero abandonware, zero disappearing act.</strong> We keep the codebase locked in step with every Jobber GraphQL API update (currently verified live on Jobber API <code>2026-05-12</code> / v2.2.2), keep our architecture lightweight so there are no fragile third-party servers to go down, and continuously ship improvements based on real shop feedback.</p>
+            <p><strong>Here is our plain-spoken guarantee: JobberSync Connector is a long-term, actively maintained product &mdash; zero abandonware, zero disappearing act.</strong> We keep the codebase locked in step with every Jobber GraphQL API update (currently verified live on Jobber API <code>2026-05-12</code> / v2.2.3), keep our architecture lightweight so there are no fragile third-party servers to go down, and continuously ship improvements based on real shop feedback.</p>
             <p>Tired of upvoting reporting requests in a forum for 3 years without seeing them shipped? <strong>Here, you get a direct seat at the table.</strong> Every new column, report, filter, and dashboard upgrade ships straight into your existing flat <strong>$29/mo</strong> Pro plan &mdash; no &ldquo;Enterprise&rdquo; upsells.</p>
 
             <div class="commitment-pillars">
@@ -938,9 +938,9 @@
           <!-- Pro Plan -->
           <div class="price-card featured">
             <div>
-              <span class="best-tag">Best Value &bull; Less Than $1/Day</span>
+              <span class="best-tag">Best Value &bull; Early Access Live Today</span>
               <h3>JobberSync Pro</h3>
-              <p class="price-subtitle">Full automated cash-flow, quote &amp; crew-visit reporting for active home-service shops.</p>
+              <p class="price-subtitle">One-way read-only sync (Jobber &rarr; Google Sheets) for active home-service shops. Connects once via your Jobber Owner/Admin login.</p>
               <div class="price-amount">
                 <span class="price-big num">$29</span>
                 <span class="price-period">/ month flat</span>
@@ -997,8 +997,13 @@
           </div>
 
           <div class="faq-item">
+            <h3>Does my office manager need a Jobber Admin login to connect it?</h3>
+            <p><strong>Only for the 1-time OAuth connection.</strong> Jobber requires an Account Owner or Admin login to approve any official read-only app. Once the owner connects in 30 seconds, simply click Google Sheets&rsquo; normal <strong>Share</strong> button so your office manager, bookkeeper, or CPA can view live numbers with zero extra Jobber seats.</p>
+          </div>
+
+          <div class="faq-item">
             <h3>Can JobberSync accidentally edit or delete anything in my Jobber?</h3>
-            <p><strong>Never.</strong> JobberSync only requests official read-only OAuth 2.0 permissions from Jobber. It is technically impossible for the add-on to change a schedule, edit an invoice, or delete a client.</p>
+            <p><strong>Never &mdash; it is strictly one-way read-only (Jobber &rarr; Google Sheets).</strong> JobberSync only requests official read-only OAuth 2.0 permissions from Jobber. It cannot change a schedule, edit an invoice, push changes back, or delete a client.</p>
           </div>
 
           <div class="faq-item">
@@ -1014,6 +1019,11 @@
           <div class="faq-item">
             <h3>Will syncing wipe out my custom formulas or job-costing columns?</h3>
             <p><strong>No.</strong> Synced tabs keep a fixed column order and update only the synced data columns. Any custom formulas you put in right-hand columns (material costs, commissions, margins), separate tabs, or Looker Studio dashboards keep working automatically.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How do cancellations and the 14-day refund work?</h3>
+            <p>Cancel anytime in one click using the customer portal link in your Creem receipt email &mdash; no phone calls required. Within 14 days of your initial purchase, just email <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a> for a full 100% refund.</p>
           </div>
         </div>
       </div>
