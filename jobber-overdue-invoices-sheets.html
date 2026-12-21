@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261221c">
+  <link rel="stylesheet" href="styles.css?v=20261221d">
 </head>
 <body>
   <div class="topbar">
@@ -67,7 +67,7 @@ Collected Cash ($):     =IFERROR(SUM(Jobber_Invoices!F2:F) - SUM(Jobber_Invoices
 Past-Due Invoices (#):  =IFERROR(COUNTIFS(Jobber_Invoices!G2:G, "&gt;0", Jobber_Invoices!E2:E, "*past*"), 0)</code></pre>
 
       <div class="callout-box">
-        <strong>Pro Tip for Busy Owners:</strong> In JobberSync v2, filter directly for <code>Unpaid</code> or <code>Past Due</code> invoices inside the sidebar and write a focused &ldquo;Call List&rdquo; tab &mdash; then share that Google Sheet view-only with your office manager or bookkeeper without buying an extra Jobber admin seat.
+        <strong>Pro Tip (Built-In v2.2.2 Playbook):</strong> Hit <strong>Build AR Call List</strong> in the JobberSync sidebar to auto-generate <code>AR_Call_List</code> (with 1&ndash;30 / 31&ndash;60 / 60+ day aging buckets) plus a persistent <code>Call_Notes</code> tab linked by Invoice # so notes never drift when invoices are paid &mdash; then share view-only with your office manager or bookkeeper for $0 extra Jobber seats.
       </div>
 
       <h2>3. Catch One Overdue Invoice &amp; Pay for an Entire Year</h2>
