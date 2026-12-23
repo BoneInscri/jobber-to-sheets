@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Privacy Policy &mdash; JobberSync Connector</title>
-  <meta name="description" content="JobberSync Connector Privacy Policy and Google API Services User Data Policy Limited Use Disclosure. Zero external database, strictly read-only Jobber OAuth 2.0.">
+  <meta name="description" content="JobberSync Connector Privacy Policy: explicit disclosure of Google user data accessed, how Google user data is used, security protection mechanisms for sensitive data, retention, deletion, and Google API Services User Data Policy Limited Use compliance.">
   <meta name="theme-color" content="#0f233c">
   <link rel="canonical" href="https://jobbersyncapp.com/privacy.html">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -37,38 +37,147 @@
 
   <section class="article-hero">
     <div class="container-narrow">
-      <span class="section-kicker">Legal &amp; Data Protection</span>
+      <span class="section-kicker">Legal &amp; Google API Data Protection</span>
       <h1>Privacy Policy</h1>
-      <p>Last updated: December 22, 2026</p>
+      <p>Effective Date &amp; Last Updated: December 24, 2026 &bull; Applies to JobberSync Connector (<a href="https://jobbersyncapp.com/">https://jobbersyncapp.com/</a>)</p>
     </div>
   </section>
 
   <main class="article-body">
     <div class="container-narrow">
+      <p>
+        This Privacy Policy explains what Google user data and third-party service data <strong>JobberSync Connector</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the Add-on&rdquo;) accesses, how we use and protect that data, how long it is retained, and how you can revoke access or delete your data at any time.
+      </p>
+
       <div class="callout-box">
         <strong>Google API Services User Data Policy &mdash; Limited Use Disclosure:</strong> JobberSync Connector&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.
       </div>
 
-      <h2>1. Zero External Database</h2>
-      <p>JobberSync Connector runs natively inside Google Apps Script. We do not operate an external database that stores, copies, or logs your Jobber records or spreadsheet contents.</p>
-
-      <h2>2. Data Accessed</h2>
+      <h2>1. What Google User Data We Access</h2>
+      <p>
+        JobberSync Connector is a zero-backend Google Sheets&trade; Editor Add-on running natively inside Google Apps Script. We request only the four minimal Google OAuth 2.0 scopes strictly required for the add-on to operate:
+      </p>
       <ul>
-        <li><strong>Current Spreadsheet Only (<code>spreadsheets.currentonly</code>):</strong> Writes Jobber report tabs only into the active Google Sheets&trade; spreadsheet where you run the add-on. We cannot access any other files in your Google Drive&trade;.</li>
-        <li><strong>Jobber Read-Only API (10 Strictly Read-Only Scopes):</strong> Fetches Clients, Jobs, Invoices (including line items and sales tax totals), Quotes, Scheduled Items / Visits, Users, Timesheets, Expenses, Jobber Payments, and Inbound Requests via Jobber&rsquo;s official GraphQL API using strictly read-only OAuth 2.0 scopes (zero write permissions).</li>
-        <li><strong>OAuth Tokens:</strong> Stored strictly in Google Apps Script&rsquo;s private per-user storage (<code>PropertiesService.getUserProperties()</code>), isolated to your Google account.</li>
-        <li><strong>License Verification:</strong> Pro license keys are validated via Creem&rsquo;s License API (<code>api.creem.io</code>) using only your license key and a random, anonymous device identifier generated per user. No email addresses, spreadsheet contents, or Jobber customer records are ever sent to Creem.</li>
-        <li><strong>Formula-Injection &amp; Token Security:</strong> External text fields imported from Jobber are automatically sanitized before writing to your sheet to block spreadsheet formula injection, and OAuth callbacks enforce single-use CSRF nonce validation.</li>
+        <li>
+          <strong>Active Google Sheets&trade; Spreadsheet Data (<code>https://www.googleapis.com/auth/spreadsheets.currentonly</code>):</strong>
+          Accesses <strong>only the single active Google Sheets&trade; spreadsheet</strong> in which you explicitly open and run JobberSync Connector. Specifically, the add-on reads existing sheet/tab names and header rows (to verify tab targets and Playbook source layouts) and creates or updates managed report tabs, cell values, formulas, and formatting inside that active spreadsheet.
+        </li>
+        <li>
+          <strong>Google Sheets&trade; Add-on UI Container (<code>https://www.googleapis.com/auth/script.container.ui</code>):</strong>
+          Renders the add-on menu item, custom sidebar interface, and confirmation alerts inside your active Google Sheets&trade; window. No personal profile data is collected through this scope.
+        </li>
+        <li>
+          <strong>User-Configured Scheduled Triggers (<code>https://www.googleapis.com/auth/script.scriptapp</code>):</strong>
+          Creates, lists, and deletes your time-based Apps Script triggers when you enable or disable automated hourly or daily refreshes, and retrieves the add-on&rsquo;s OAuth callback URI for Jobber authorization.
+        </li>
+        <li>
+          <strong>External Service Connections (<code>https://www.googleapis.com/auth/script.external_request</code>):</strong>
+          Allows Google Apps Script&rsquo;s <code>UrlFetchApp</code> to communicate directly from your Google account with Jobber&rsquo;s official API (<code>https://api.getjobber.com</code>) and Creem&rsquo;s keyless license validation endpoint (<code>https://api.creem.io</code>).
+        </li>
+      </ul>
+      <p>
+        <strong>Google User Data We Do <em>Not</em> Access:</strong> JobberSync Connector does <strong>not</strong> access any other files in your Google Drive&trade;, does not access your Gmail, Google Calendar, or Google Contacts, does not collect or store your Google account password, and does not request broad <code>spreadsheets</code> or <code>drive</code> scopes.
+      </p>
+
+      <h3>Non-Google Data Accessed (User-Authorized Jobber &amp; License Data)</h3>
+      <ul>
+        <li>
+          <strong>Jobber Read-Only API (10 Strictly Read-Only Scopes):</strong> When you explicitly connect your Jobber account via Jobber OAuth 2.0, the add-on fetches Clients, Jobs, Invoices (including line items and sales tax totals), Quotes, Scheduled Items / Visits, Users, Timesheets, Expenses, Jobber Payments, and Inbound Requests via Jobber&rsquo;s official GraphQL API using strictly read-only permissions (zero write or delete permissions in Jobber).
+        </li>
+        <li>
+          <strong>Per-User Configuration &amp; Sync Logs:</strong> Jobber OAuth tokens, license validation status, sync preferences, and the last 20 local sync run summaries (tab name, row count, timestamp, status) are stored exclusively inside Google Apps Script&rsquo;s isolated per-user and per-document storage (<code>PropertiesService.getUserProperties()</code> and <code>PropertiesService.getDocumentProperties()</code>).
+        </li>
       </ul>
 
-      <h2>3. No Sale or AI Training</h2>
-      <p>We never sell, rent, or transfer your Google user data or Jobber business records to third parties, advertisers, or generalized AI/ML model training pipelines.</p>
+      <h2>2. How We Use Google User Data</h2>
+      <p>
+        We use the Google user data accessed via the scopes listed above <strong>solely to provide and operate user-facing spreadsheet reporting features</strong> directly inside your active Google Sheets&trade; file:
+      </p>
+      <ul>
+        <li>
+          <strong>Populating &amp; Refreshing Report Tabs (<code>spreadsheets.currentonly</code>):</strong> Writing your selected Jobber reports (such as <code>Jobber_Clients</code>, <code>Jobber_Jobs</code>, <code>Jobber_Invoices</code>, <code>Jobber_Quotes</code>, <code>Jobber_Visits</code>, and related v2.3 tabs) into deterministic fixed columns inside the active spreadsheet while clearing <em>only</em> the managed data columns so your custom formulas to the right remain intact.
+        </li>
+        <li>
+          <strong>Building Live-Formula Playbooks &amp; Dashboards (<code>spreadsheets.currentonly</code>):</strong> Reading existing tab names and column headers in your active spreadsheet to verify source schemas and generate live Google Sheets&trade; formula tabs (such as <code>Jobber_Dashboard</code>, <code>AR_Call_List</code>, <code>Crew_Scorecard</code>, <code>Cold_Quotes</code>, and your persistent <code>Call_Notes</code> tab).
+        </li>
+        <li>
+          <strong>Displaying Controls &amp; Previews (<code>script.container.ui</code>):</strong> Rendering the JobberSync sidebar so you can connect/disconnect Jobber, pick reports, apply status or date-range filters, preview sample rows before writing, and jump to synced tabs.
+        </li>
+        <li>
+          <strong>Running User-Requested Scheduled Refreshes (<code>script.scriptapp</code>):</strong> Executing automated hourly or daily refreshes of your chosen Jobber tabs on the schedule you configure, and automatically removing those triggers when you disable auto-refresh, disconnect Jobber, or when a Pro subscription ends.
+        </li>
+        <li>
+          <strong>Connecting to Jobber &amp; Validating Pro Licenses (<code>script.external_request</code>):</strong> Sending authenticated read-only GraphQL queries to <code>https://api.getjobber.com</code> and validating optional Pro license keys against <code>https://api.creem.io</code>.
+        </li>
+      </ul>
 
-      <h2>4. Revoking Access &amp; Deletion</h2>
-      <p>You may disconnect Jobber at any time inside the JobberSync sidebar to delete your stored OAuth tokens immediately, or revoke Google permissions at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a>.</p>
+      <h2>3. Data Protection &amp; Security Mechanisms for Sensitive Data</h2>
+      <p>
+        We implement strict architectural and technical security controls to protect all Google user data and sensitive authorization credentials:
+      </p>
+      <ul>
+        <li>
+          <strong>Zero External Database &amp; Zero Developer Server Storage:</strong> JobberSync Connector operates with a 100% zero-backend architecture. We do <strong>not</strong> operate any external server, database, analytics warehouse, or log store that receives, copies, caches, or retains your Google spreadsheet contents or Google user data.
+        </li>
+        <li>
+          <strong>Encryption in Transit (HTTPS / TLS 1.2+):</strong> All network communication between Google Apps Script, Google APIs, Jobber&rsquo;s API (<code>https://api.getjobber.com</code>), and Creem&rsquo;s License API (<code>https://api.creem.io</code>) is encrypted in transit using HTTPS / TLS 1.2 or higher.
+        </li>
+        <li>
+          <strong>Encryption at Rest &amp; Per-User Container Isolation:</strong> All spreadsheet data remains exclusively inside your Google Workspace&trade; / Google Drive&trade; account, protected by Google&rsquo;s encryption at rest and IAM access controls. OAuth access tokens, refresh tokens, and user settings are stored strictly inside Google Apps Script&rsquo;s private, encrypted per-user <code>PropertiesService.getUserProperties()</code> container, isolated to your individual Google account and inaccessible to other users or external systems.
+        </li>
+        <li>
+          <strong>Principle of Least Privilege:</strong> By enforcing <code>spreadsheets.currentonly</code>, the add-on is technically restricted by Google&rsquo;s platform to interact solely with the single spreadsheet you explicitly open and authorize, preventing access to any other spreadsheet or file in Google Drive&trade;.
+        </li>
+        <li>
+          <strong>OAuth 2.0 CSRF &amp; Token-Rotation Hardening:</strong> Jobber OAuth callbacks use Google Apps Script&rsquo;s cryptographically signed <code>StateTokenBuilder</code> combined with a single-use random CSRF nonce (immediately invalidated upon callback) to prevent replay attacks, and per-user concurrency locks (<code>LockService.getUserLock()</code>) to protect rotating refresh tokens against race conditions.
+        </li>
+        <li>
+          <strong>Spreadsheet Formula-Injection &amp; XSS Sanitization:</strong> All external text values imported from Jobber (such as client names, titles, and subjects) are automatically sanitized prior to writing into Google Sheets&trade; cells to neutralize formula injection (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> prefixes). All add-on sidebar views and OAuth callback pages escape untrusted strings and render dynamic previews using safe DOM text nodes to prevent cross-site scripting (XSS).
+        </li>
+        <li>
+          <strong>No Unauthorized Human Access:</strong> Because your Google user data never leaves your Google account or touches external developer servers, our developers and support personnel do not have access to view, read, or copy your spreadsheets or tokens.
+        </li>
+      </ul>
 
-      <h2>5. Contact</h2>
-      <p>Email <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a> for privacy or data deletion inquiries.</p>
+      <h2>4. Data Sharing, Transfer, and Limited Use Prohibitions</h2>
+      <p>
+        <strong>We do not share, transfer, sell, rent, or disclose Google user data or spreadsheet contents to any third party.</strong> Specifically:
+      </p>
+      <ul>
+        <li>
+          <strong>No Transfer of Spreadsheet Data:</strong> Neither Jobber nor Creem ever receives any contents, cell values, tab names, or user data from your Google Sheets&trade; spreadsheet.
+        </li>
+        <li>
+          <strong>Minimal External Requests:</strong> Requests to Jobber (<code>api.getjobber.com</code>) send only your read-only Jobber OAuth bearer token and GraphQL query parameters to retrieve your own Jobber records. Optional Pro license checks to Creem (<code>api.creem.io</code>) send only your license key and a random, anonymous device identifier generated per user &mdash; no Google email addresses, spreadsheet contents, or Jobber records are ever sent to Creem.
+        </li>
+        <li>
+          <strong>Strict Limited Use Prohibitions:</strong> In full compliance with the Google API Services User Data Policy, we <strong>never</strong> use or transfer Google user data for targeted/personalized advertising, selling to data brokers, determining credit-worthiness or lending decisions, or training, developing, or improving generalized artificial intelligence (AI) or machine learning (ML) models.
+        </li>
+      </ul>
+
+      <h2>5. Data Storage, Retention, and Deletion</h2>
+      <ul>
+        <li>
+          <strong>Google Sheets&trade; Data:</strong> Synced report tabs and dashboards are stored exclusively inside your own Google Sheets&trade; file under your full control and remain there only for as long as you choose to keep them; you may edit or delete any tab or file at any time.
+        </li>
+        <li>
+          <strong>Stored Tokens &amp; Settings:</strong> Jobber OAuth tokens and local sync settings are retained inside your private Google Apps Script <code>PropertiesService</code> storage only while you actively use the add-on. Clicking <strong>Disconnect Jobber</strong> in the sidebar immediately deletes your stored Jobber OAuth tokens and removes all scheduled triggers. Clicking <strong>Remove License Key</strong> immediately deletes your stored Pro license metadata and deactivates the slot.
+        </li>
+        <li>
+          <strong>Revoking Google Permissions:</strong> You may revoke JobberSync Connector&rsquo;s access to your Google account at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a> page or by uninstalling the add-on from Google Sheets&trade;.
+        </li>
+        <li>
+          <strong>Direct Deletion Requests:</strong> Because we store no Google user data on external servers, disconnecting inside the sidebar and revoking Google permissions removes all stored credentials immediately. For any privacy or data deletion inquiry, email <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a> and we will respond within 7 business days.
+        </li>
+      </ul>
+
+      <h2>6. Changes to This Policy &amp; Contact</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect feature updates or legal/platform compliance requirements. Any updates will be published on this page with an updated effective date.
+      </p>
+      <p>
+        If you have questions about this Privacy Policy or how JobberSync Connector handles Google user data, please contact us at <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a>.
+      </p>
     </div>
   </main>
 
@@ -85,7 +194,7 @@
           <a href="mailto:support@jobbersyncapp.com">support@jobbersyncapp.com</a>
         </div>
       </div>
-      <p class="footer-disclaimer">&copy; 2026 JobberSync Connector. Independent third-party integration; not affiliated with Jobber or Google LLC. Google Sheets&trade; and Google Drive&trade; are trademarks of Google LLC.</p>
+      <p class="footer-disclaimer">&copy; 2026 JobberSync Connector. Independent third-party integration; not affiliated with Jobber or Google LLC. Google Sheets&trade;, Google Drive&trade;, and Google Workspace&trade; are trademarks of Google LLC.</p>
     </div>
   </footer>
 </body>
