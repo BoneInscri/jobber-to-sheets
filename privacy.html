@@ -54,14 +54,16 @@
       </div>
 
       <h2 id="google-data">1. What Google User Data We Access</h2>
-      <p>JobberSync Connector runs in Google Apps Script. It works in the Google Sheets&trade; file where you use the add-on. These four Google permissions support that work.</p>
+      <p>JobberSync Connector runs in Google Apps Script. It works in the Google Sheets&trade; file where you use the add-on. The Apps Script manifest requests four permissions for these features.</p>
       <ul>
         <li><strong>Current spreadsheet</strong> (<code>https://www.googleapis.com/auth/spreadsheets.currentonly</code>). We read tab names, column headings, report cells and settings such as date ranges and rates. Formulas can reference job, invoice, customer and payment data, call notes and adjustments in this file. We create and update report tabs, values, formulas and formatting.</li>
         <li><strong>Sidebar and dialogs</strong> (<code>https://www.googleapis.com/auth/script.container.ui</code>). The add-on displays an interactive HTML sidebar and prompts inside Sheets. It uses your report choices, filters, preview results and schedule selections.</li>
         <li><strong>Scheduled refreshes</strong> (<code>https://www.googleapis.com/auth/script.scriptapp</code>). We list your triggers for this script and create or remove refresh triggers for your selected reports. Apps Script also supplies the script identifier and state for the Jobber authorization callback.</li>
         <li><strong>External requests</strong> (<code>https://www.googleapis.com/auth/script.external_request</code>). Apps Script connects directly to Jobber for authorization and reports, and to Creem for optional Pro licensing. Section 4 explains what each service receives.</li>
       </ul>
-      <p>We do not request access to other files in your Google Drive, Gmail, Calendar, Contacts, your Google account password or a Google profile.</p>
+      <h3>Google Workspace Marketplace installation</h3>
+      <p>When you install through Google Workspace Marketplace, Google also lists two default identity permissions. These cover your primary Google Account email address (<code>userinfo.email</code>) and personal profile information, including public profile details (<code>userinfo.profile</code>). They appear in the Marketplace installation flow in addition to the four permissions above.</p>
+      <p>The add-on code does not retrieve your Google email or profile for reporting, store them in its settings, or send them to Jobber or Creem. The add-on does not request your Google account password or access to other Drive files, Gmail messages, Calendar or Contacts.</p>
       <h3>Data from Jobber and Creem</h3>
       <p>After you connect Jobber, the add-on can read clients, jobs, invoices and line items, quotes, visits, team assignments, time entries, expenses, payments and requests. Availability depends on the permissions granted by Jobber. The add-on does not change Jobber records. If you activate Pro, it processes your license key, activation details and license status.</p>
 
@@ -71,7 +73,7 @@
         <li><strong>Build reports and dashboards.</strong> We use existing report cells, settings and formulas to calculate results such as unpaid balances and jobs that still need invoicing. A playbook can rebuild its output tab.</li>
         <li><strong>Refresh selected reports.</strong> When you enable hourly or daily refresh, a time-based trigger runs while you are away and updates the standard report tabs. Choosing Manual only requests removal of the refresh trigger.</li>
       </ul>
-      <p>We use Google user data only to provide these user-facing reporting and synchronization features.</p>
+      <p>The add-on uses Google user data only for these user-facing reporting and synchronization features. Google handles account identification during Marketplace installation. The reporting code does not use your Google email address or profile to generate reports or validate a Pro license.</p>
 
       <h2 id="protection">3. Data Protection &amp; Security Mechanisms for Sensitive Data</h2>
       <ul>
