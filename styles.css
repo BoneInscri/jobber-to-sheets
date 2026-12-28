@@ -1774,6 +1774,10 @@ input[type="range"].roi-range {
   padding: 44px 0 64px;
 }
 
+.article-body code {
+  overflow-wrap: anywhere;
+}
+
 .article-body h2 {
   font-size: 1.4rem;
   margin: 34px 0 12px;
